@@ -6,21 +6,23 @@ ZRxjavaUtil 提供了一个"AES/CBC/PKCS5Padding"加密解密的 自定义Conver
 
 #### 先定义一个service 比如
 
-> WeatherService service = MyApi.rxNoEncryRetrofit().create(WeatherService.class);
+``` WeatherService service = MyApi.rxNoEncryRetrofit().create(WeatherService.class); ```
 > 该service包含一个 getWeather() 方法
 
 #### 第二部 创建一个BaseObserver对象(BaseObserver 由框架提供)
 
-``` BaseObserver<WeatherEntity> observer = new BaseObserver<WeatherEntity>(){
+``` 
+BaseObserver<WeatherEntity> observer = new BaseObserver<WeatherEntity>(){
            @Override
            protected void onExecute(WeatherEntity weatherEntity) {
            
            }
-    }
+}
+```
 
 #### 建立订阅关系（ApiSubscribe 由框架提供）
 
-> ApiSubscribe.subscribe(service.getWeather(map),observer);
+``` ApiSubscribe.subscribe(service.getWeather(map),observer); ```
 
 #### OK,这就完了。
 
